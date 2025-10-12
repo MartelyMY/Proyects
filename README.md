@@ -1,14 +1,22 @@
 # Proyecto fin de ciclo
 
-> _TODO_: Este documento será a páxina de inicio do teu proxecto. Será o primeiro que vexa quen se interese por el. Coida a súa redacción e ortografía. Vai eliminando as liñas "_TODO_" a medida que completes a redacción de cada apartado. Inclúe neste apartado o título do proxecto e a autoría.
+**Underground Tournament**
+
+Autor: Martín Rey Codina
 
 ## Descrición
 
-> _TODO_: Realiza unha breve descrición do proxecto (entre 100 e 300 palabras). Resalta o fundamental **coas túas propias palabras**. Utiliza unha linguaxe correcta, **pero natural**, que poida ser entendida pola maioría das persoas, incluso as que non teñan un coñecemento técnico da materia.
+Underground Tournament es un juego de lucha en 2D en el que el jugador controla a un personaje que se enfrenta a otros combatientes en un torneo clandestino. El objetivo es coronarse como el nuevo rey del Underground Tournament (UT) venciendo a todos los rivales mediante puñetazos, patadas y el uso de diferentes armas.
+
+El proyecto busca ofrecer una experiencia divertida y desafiante, centrada en la precisión, la práctica y el dominio de las mecánicas de combate. Incluye un modo campaña con varios niveles, sistema de puntuación, logros y guardado automático del progreso. Su estilo visual y jugabilidad están pensados para equilibrar simplicidad y profundidad, permitiendo que cualquier persona pueda disfrutarlo y mejorar con la práctica.
 
 ## Sobre a autoría
 
-> _TODO_: Realiza unha breve descrición de quen es (perfil profesional), puntos fortes, tecnoloxías que máis dominas... e os motivos que te levaron a elaborar este proxecto. **Non máis de 200 palabras**.
+Soy un estudiante al que le gusta la programación, especialmente el desarrollo de juegos y la parte técnica que implica su creación. Tengo experiencia con lenguajes como C# y conocimientos en motores de juego como Unity.
+
+Decidí realizar este proyecto porque combina dos de mis mayores intereses: crear videojuegos y seguir aprendiendo programación de forma práctica. Además, aprovecho y mejoro un proyecto anterior (de PMDM) para perfeccionarlo y convertirlo en un producto más completo y profesional.
+
+Mi objetivo es desarrollar un juego entretenido tanto de crear como de jugar, con potencial para evolucionar y crecer en el futuro.
 
 ## Licencia
 
