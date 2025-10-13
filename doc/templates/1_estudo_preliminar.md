@@ -20,4 +20,8 @@ Modelo freemium: el juego será gratuíto, pero incluirá opciones cosméticas d
 Justificación: permite llegar a más público y generar ingresos opcionales.
 
 ## 2. Requirimentos
-El juego está desarrollado en Unity y se ejecutará en Unity Play, por lo que no requiere instalación ni un equipo potente para jugarlo.
+Lenguajes de programación: [C#]
+Motor de xogo: [Unity]
+Base de datos: [Base de datos relacional: MySQL]
+Servizos/API: [Login, rankings online...]
+Hardware necesario: [PC]
