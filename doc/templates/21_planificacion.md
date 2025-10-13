@@ -25,3 +25,10 @@ Se realizarán pruebas unitarias y de integración para verificar el correcto fu
 Elaboración de los manuales de usuario e instalación, junto con la documentación técnica final que describa la estructura y funcionamiento del sistema.
 
 ## Calendario
+| Fase                               | Periodo aproximado      | Entregables principales                          |
+| ---------------------------------- | ----------------------- | ------------------------------------------------ |
+| **Fase 1: Estudio preliminar**     | 02/10/2025 – 15/10/2025 | Propuesta inicial e informe de anteproyecto      |
+| **Fase 2: Análisis**               | 16/10/2025 – 04/11/2025 | Documento de análisis y definición de requisitos |
+| **Fase 3: Diseño**                 | 05/11/2025 – 25/11/2025 | Prototipo inicial del juego y diseño de interfaz |
+| **Fase 4: Codificación y pruebas** | 26/11/2025 – 12/12/2025 | Segundo prototipo y versión final del proyecto   |
+| **Fase 5: Manuales y defensa**     | 13/12/2025 – 17/12/2025 | Documentación final y defensa del proyecto       |
