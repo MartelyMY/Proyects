@@ -11,10 +11,14 @@ public class LoginUI : MonoBehaviour
     public TMP_InputField passwordInput;
     public TMP_Text feedbackText;
     public Button loginButton;
+    public Button registerButton;
+    public Button backButton;
 
     private void Start()
     {
         loginButton.onClick.AddListener(OnLoginClicked);
+        registerButton.onClick.AddListener(OnRegisterClicked);
+        backButton.onClick.AddListener(OnBackClicked);
     }
 
     private void OnLoginClicked()
@@ -33,20 +37,29 @@ public class LoginUI : MonoBehaviour
     }
 
     private void OnLoginResponse(bool success, string message)
-{
-    feedbackText.text = message;
-
-    if (success)
     {
-        // Cargar datos del jugador
-        StartCoroutine(LoadPlayerDataAndGoToMenu());
+        feedbackText.text = message;
+
+        if (success)
+        {
+            // Cargar datos del jugador
+            StartCoroutine(LoadPlayerDataAndGoToMenu());
+        }
     }
-}
 
-private IEnumerator LoadPlayerDataAndGoToMenu()
-{
-    yield return PlayerDataManager.Instance.FetchAllPlayerData();
-    SceneManager.LoadScene("MenuScene");
-}
+    private IEnumerator LoadPlayerDataAndGoToMenu()
+    {
+        yield return PlayerDataManager.Instance.FetchAllPlayerData();
+        SceneManager.LoadScene("MenuScene");
+    }
 
+    private void OnRegisterClicked()
+    {
+        SceneManager.LoadScene("RegisterScene");
+    }
+
+    private void OnBackClicked()
+    {
+        SceneManager.LoadScene("MenuScene");
+    }
 }

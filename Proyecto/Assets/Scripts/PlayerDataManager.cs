@@ -45,10 +45,10 @@ public class PlayerDataManager : MonoBehaviour
     public List<ScoreData> scores = new List<ScoreData>();
 
     [Header("URLs de los scripts PHP")]
-    private string baseURL = "http://tu-servidor.com/"; // ⚠️ Cambia por la URL real de tu hosting
-    private string loginURL => baseURL + "Login.php";
-    private string registerURL => baseURL + "Register.php";
-    private string fetchCharactersURL => baseURL + "fetchUnlockedCharacter.php";
+    private string baseURL = "http://localhost/Backend/";
+    private string loginURL => baseURL + "login.php";
+    private string registerURL => baseURL + "register.php";
+    private string fetchCharactersURL => baseURL + "fetchUnlockedCharacters.php";
     private string fetchAchievementsURL => baseURL + "fetchAchievements.php";
     private string fetchScoresURL => baseURL + "fetchScore.php";
 
@@ -62,7 +62,7 @@ public class PlayerDataManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // 🔹 LOGIN ----------------------------------------------------------
+    // Login
     public IEnumerator Login(string username, string password, Action<bool, string> callback)
     {
         WWWForm form = new WWWForm();
@@ -86,7 +86,7 @@ public class PlayerDataManager : MonoBehaviour
 
             if (data.success)
             {
-                // Guardamos los datos del usuario actual
+                // Guarda los datos del usuario actual
                 currentUser = new UserData
                 {
                     id_usuario = data.id_usuario,
@@ -100,7 +100,7 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    // 🔹 REGISTER ----------------------------------------------------------
+    // Register
     public IEnumerator Register(string username, string email, string password, Action<bool, string> callback)
     {
         WWWForm form = new WWWForm();
@@ -126,12 +126,12 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    // 🔹 CARGAR DATOS DEL USUARIO -------------------------------------
+    // Cargar datos del usuario
     public IEnumerator FetchAllPlayerData()
     {
         if (currentUser == null || currentUser.id_usuario == 0)
         {
-            Debug.LogError("❌ No hay usuario logueado.");
+            Debug.LogError("No hay usuario logueado.");
             yield break;
         }
 
@@ -139,7 +139,7 @@ public class PlayerDataManager : MonoBehaviour
         yield return FetchAchievements();
         yield return FetchScores();
 
-        Debug.Log($"✅ Datos cargados: {unlockedCharacters.Count} personajes, {achievements.Count} logros, {scores.Count} puntuaciones");
+        Debug.Log($"Datos cargados: {unlockedCharacters.Count} personajes, {achievements.Count} logros, {scores.Count} puntuaciones");
     }
 
     private IEnumerator FetchUnlockedCharacters()
@@ -199,7 +199,7 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    // 🔹 Clases internas para parsing JSON ---------------------------
+    // Clases del Parseado de Json
     [System.Serializable]
     private class ServerResponse
     {

@@ -2,40 +2,40 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-
 public class PlayerController : MonoBehaviour
 {
     [Header("Datos del personaje")]
     [SerializeField] private CharacterData characterData;
     private float speed;
     private float jumpForce;
-    private float maxHealth; // Vida máxima
-    private float currentHealth;    // Vida actual
-    private float crouchHeight; // Altura reducida al agacharse
+    private float maxHealth;
+    private float currentHealth;
+    private float crouchHeight;
 
     [SerializeField] private Rigidbody2D rb;
-    private Animator animator; // Referencia al Animator
+    private Animator animator;
     private Vector2 moveInput;
     private string playerTag;
     private bool isCrouching = false;
     private bool isJumping = false;
-    private bool isBlocking = false; // Estado de bloqueo
-    private bool isPunching = false; // Variable para controlar si el jugador está golpeando
+    private bool isBlocking = false;
+    private bool isPunching = false;
 
+    [Header("Ataque")]
+    public Transform attackOrigin; // Punto desde donde se lanza el ataque
+    public bool facingRight = true; // Controla la dirección del personaje
 
     [Header("Collider")]
     private BoxCollider2D boxCollider;
-    private Vector2 originalSize; // Tamaño original del collider
-    private Vector2 originalOffset; // Offset original del collider
-    private Collider2D otherPlayerCollider; // Collider del otro jugador
+    private Vector2 originalSize;
+    private Vector2 originalOffset;
+    private Collider2D otherPlayerCollider;
 
-    
     [Header("UI y Sonido")]
-    [SerializeField] private Image healthBar; // Asigna esta variable en el Inspector
-    [SerializeField] private Gradient healthGradient; // Gradiente para el color de la barra
-    [SerializeField] private AudioSource audioSource; // Fuente de audio
-    private AudioClip punchSound; // Clip de sonido para el golpe
-
+    [SerializeField] private Image healthBar;
+    [SerializeField] private Gradient healthGradient;
+    [SerializeField] private AudioSource audioSource;
+    private AudioClip punchSound;
 
     void Start()
     {
@@ -43,12 +43,11 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         playerTag = gameObject.tag;
 
-        // Obtener el BoxCollider2D del jugador
         boxCollider = GetComponent<BoxCollider2D>();
         if (boxCollider != null)
         {
-            originalSize = boxCollider.size; // Guardar el tamaño original
-            originalOffset = boxCollider.offset; // Guardar el offset original
+            originalSize = boxCollider.size;
+            originalOffset = boxCollider.offset;
         }
 
         if (characterData != null)
@@ -58,14 +57,13 @@ public class PlayerController : MonoBehaviour
             maxHealth = characterData.maxHealth;
             crouchHeight = characterData.crouchHeight;
 
-            if(characterData.animatorController != null)
+            if (characterData.animatorController != null)
             {
                 animator.runtimeAnimatorController = characterData.animatorController;
             }
-            
         }
 
-        currentHealth = maxHealth; // Inicializar la vida al máximo
+        currentHealth = maxHealth;
 
         GameObject otherPlayer = GameObject.FindGameObjectWithTag(playerTag == "Player1" ? "Player2" : "Player1");
         if (otherPlayer != null)
@@ -73,122 +71,35 @@ public class PlayerController : MonoBehaviour
             otherPlayerCollider = otherPlayer.GetComponent<Collider2D>();
         }
 
-        animator = GetComponent<Animator>(); // Obtener el Animator
+        if (attackOrigin == null)
+        {
+            GameObject origin = new GameObject("AttackOrigin");
+            origin.transform.parent = transform;
+            origin.transform.localPosition = new Vector3(1f, 0f, 0f);
+            attackOrigin = origin.transform;
+        }
     }
 
     void Update()
     {
+        // movimiento horizontal
         if (playerTag == "Player1")
         {
             moveInput = new Vector2(Input.GetAxisRaw("Horizontal_P1"), 0);
-
-            if (Input.GetKeyDown(KeyCode.W) && !isJumping)
-            {
-                Jump();
-            }
-            animator.SetBool("IsJumping", !isJumping);
-
-            if (Input.GetKey(KeyCode.S))
-            {
-                isCrouching = true;
-                Crouch();
-            }
-            else
-            {
-                isCrouching = false;
-                ResetHeight();
-            }
-
-            animator.SetBool("IsCrouching", isCrouching);
-
-            if (Input.GetKey(KeyCode.K))
-            {
-                isBlocking = true;
-            }
-            else
-            {
-                isBlocking = false;
-            }
-
-            animator.SetBool("IsBlocking", isBlocking);
-
-            animator.SetBool("IsJumping", isJumping);
-            animator.SetBool("Punch", isPunching);
+            HandleActions(KeyCode.W, KeyCode.S, KeyCode.K, KeyCode.J, KeyCode.L);
         }
         else if (playerTag == "Player2")
         {
             moveInput = new Vector2(Input.GetAxisRaw("Horizontal_P2"), 0);
-
-            if (Input.GetKeyDown(KeyCode.UpArrow) && !isJumping)
-            {
-                Jump();
-            }
-            animator.SetBool("IsJumping", !isJumping);
-
-            if (Input.GetKey(KeyCode.DownArrow))
-            {
-                isCrouching = true;
-                Crouch();
-            }
-            else
-            {
-                isCrouching = false;
-                ResetHeight();
-            }
-
-            animator.SetBool("IsCrouching", isCrouching);
-
-            if (Input.GetKey(KeyCode.X))
-            {
-                isBlocking = true;
-            }
-            else
-            {
-                isBlocking = false;
-            }
-
-            animator.SetBool("IsBlocking", isBlocking);
-
-            animator.SetBool("IsJumping", isJumping);
-            animator.SetBool("Punch", isPunching);
+            HandleActions(KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.X, KeyCode.Z, KeyCode.C);
         }
 
-        if (playerTag == "Player1" && Input.GetKeyDown(KeyCode.J))
+        // Direccion del personaje
+        if (moveInput.x != 0)
         {
-            isPunching = true;
-            animator.SetTrigger("Punch"); // Activar la animación de golpe
-            characterData.basicAttack.PerformAttack(this, transform); // Llamar al gestor de ataques
-            audioSource.PlayOneShot(punchSound); // Reproducir sonido de golpe
-        }
-        else if (playerTag == "Player1" && Input.GetKeyDown(KeyCode.L))
-        {
-            isPunching = true;
-            animator.SetTrigger("Punch"); // Activar la animación de golpe
-            characterData.specialAttack.PerformAttack(this, transform); // Llamar al gestor de ataques
-            audioSource.PlayOneShot(punchSound); // Reproducir sonido de golpe
-        }
-        else if (playerTag == "Player2" && Input.GetKeyDown(KeyCode.Z))
-        {
-            isPunching = true;
-            animator.SetTrigger("Punch"); // Activar la animación de golpe
-            characterData.basicAttack.PerformAttack(this, transform); // Llamar al gestor de ataques
-            audioSource.PlayOneShot(punchSound); // Reproducir sonido de golpe
-        }
-        else if (playerTag == "Player2" && Input.GetKeyDown(KeyCode.C))
-        {
-            isPunching = true;
-            animator.SetTrigger("Punch"); // Activar la animación de golpe
-            characterData.specialAttack.PerformAttack(this, transform); // Llamar al gestor de ataques
-            audioSource.PlayOneShot(punchSound); // Reproducir sonido de golpe
-        }
-        else{
-            isPunching = false;
-        }
-
-        // Ignorar colisiones entre jugadores si uno está en el aire
-        if (isJumping && otherPlayerCollider != null)
-        {
-            Physics2D.IgnoreCollision(boxCollider, otherPlayerCollider, true);
+            bool shouldFaceRight = moveInput.x > 0;
+            if (shouldFaceRight != facingRight)
+                Flip();
         }
 
         animator.SetFloat("Speed", Mathf.Abs(moveInput.x));
@@ -196,25 +107,65 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Movimiento horizontal
         rb.velocity = new Vector2(moveInput.x * speed, rb.velocity.y);
     }
 
-    void OnCollisionStay2D(Collision2D collision)
+    private void HandleActions(KeyCode jumpKey, KeyCode crouchKey, KeyCode blockKey, KeyCode basicKey, KeyCode specialKey)
     {
-        if(!isJumping){    
-            if (collision.gameObject.CompareTag("Player1") || collision.gameObject.CompareTag("Player2"))
-            {
-                // Obtener dirección relativa
-                Vector2 direction = (collision.transform.position - transform.position).normalized;
+        // Saltar
+        if (Input.GetKeyDown(jumpKey) && !isJumping)
+            Jump();
 
-                // Si el jugador intenta moverse hacia el otro, reducir velocidad
-                if (Vector2.Dot(direction, rb.velocity) > 0)
-                {
-                    rb.velocity *= 0.3f; // Reduce la velocidad un 70%
-                }
-            }
-        }
+        // Agacharse
+        if (Input.GetKey(crouchKey))
+            Crouch();
+        else
+            ResetHeight();
+
+        animator.SetBool("IsCrouching", isCrouching);
+
+        // Bloquear
+        isBlocking = Input.GetKey(blockKey);
+        animator.SetBool("IsBlocking", isBlocking);
+
+        // Ataque básico
+        if (Input.GetKeyDown(basicKey))
+            PerformAttack(characterData.basicAttack);
+
+        // Ataque especial
+        if (Input.GetKeyDown(specialKey))
+            PerformAttack(characterData.specialAttack);
+    }
+
+    private void PerformAttack(BaseAttack attack)
+    {
+        if (attack == null) return;
+
+        isPunching = true;
+        animator.SetTrigger("Punch");
+        attack.PerformAttack(this, attackOrigin);
+        if (audioSource && punchSound)
+            audioSource.PlayOneShot(punchSound);
+        Invoke(nameof(ResetPunch), 0.3f);
+    }
+
+    private void Flip()
+    {
+        facingRight = !facingRight;
+        Vector3 scale = transform.localScale;
+        scale.x *= -1;
+        transform.localScale = scale;
+
+        // Mover el punto de ataque al lado correcto
+        if (attackOrigin != null)
+            attackOrigin.localPosition = new Vector3(facingRight ? 1f : -1f, 0f, 0f);
+    }
+
+    void Jump()
+    {
+        rb.AddForce(new Vector2(0f, jumpForce), ForceMode2D.Impulse);
+        isJumping = true;
+        animator.SetBool("IsJumping", true);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -222,80 +173,63 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Field"))
         {
             isJumping = false;
+            animator.SetBool("IsJumping", false);
 
-            // Restaurar colisiones entre jugadores cuando tocan el suelo
             if (otherPlayerCollider != null)
-            {
                 Physics2D.IgnoreCollision(boxCollider, otherPlayerCollider, false);
-            }
         }
-    }
-
-    void Jump()
-    {
-        rb.AddForce(new Vector2(0f, jumpForce), ForceMode2D.Impulse);
-        isJumping = true;
     }
 
     void Crouch()
     {
-        if (boxCollider != null)
-        {
-            // Reducir la altura del collider
-            boxCollider.size = new Vector2(originalSize.x, crouchHeight);
+        if (boxCollider == null) return;
 
-            // Ajustar el offset para que el collider esté alineado con el suelo
-            float offsetY = (crouchHeight - originalSize.y) / 2;
-            boxCollider.offset = new Vector2(originalOffset.x, originalOffset.y + offsetY);
-        }
+        isCrouching = true;
+        boxCollider.size = new Vector2(originalSize.x, crouchHeight);
+        float offsetY = (crouchHeight - originalSize.y) / 2;
+        boxCollider.offset = new Vector2(originalOffset.x, originalOffset.y + offsetY);
     }
 
     void ResetHeight()
     {
-        if (boxCollider != null)
-        {
-            // Restaurar el tamaño y el offset original del collider
-            boxCollider.size = originalSize;
-            boxCollider.offset = originalOffset;
-        }
-    }
+        if (boxCollider == null) return;
 
-    void UpdateHealthBar()
-    {
-        // Actualizar el Fill Amount de la barra de vida
-        healthBar.fillAmount = currentHealth / maxHealth;
-
-        // Cambiar el color de la barra según la vida
-        healthBar.color = healthGradient.Evaluate(healthBar.fillAmount);
+        isCrouching = false;
+        boxCollider.size = originalSize;
+        boxCollider.offset = originalOffset;
     }
 
     public void TakeDamage(float damage)
     {
         if (isBlocking)
-        {
             return;
-        }
 
-        currentHealth -= damage; // Reducir la vida
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth); // Asegurar que no sea menor a 0
-
-        UpdateHealthBar(); // Actualizar la barra de vida
+        currentHealth -= damage;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        UpdateHealthBar();
 
         if (currentHealth <= 0)
+            Die();
+    }
+
+    void UpdateHealthBar()
+    {
+        if (healthBar)
         {
-            Die(); // Llamar a un método para manejar la muerte del jugador
+            healthBar.fillAmount = currentHealth / maxHealth;
+            healthBar.color = healthGradient.Evaluate(healthBar.fillAmount);
         }
     }
 
     void Die()
     {
-        Debug.Log("¡Jugador derrotado!");
-
+        Debug.Log(gameObject.name + " ha sido derrotado.");
         SceneManager.LoadScene("FinalScene");
     }
 
     public void ResetPunch()
     {
+        isPunching = false;
         animator.ResetTrigger("Punch");
     }
 }
