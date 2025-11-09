@@ -17,7 +17,7 @@ MonoBehaviour:
   cooldown: 0.5
   isRanged: 1
   isSpirit: 0
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 7468137362411389108, guid: fdf3205cf13ef9e4bb8fce2d104bf0e2, type: 3}
   projectileSpeed: 10
   targetLayer:
     serializedVersion: 2

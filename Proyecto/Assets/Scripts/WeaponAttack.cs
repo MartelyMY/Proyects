@@ -1,28 +1,36 @@
 using UnityEngine;
 
+/// <summary>
+/// Ataque de arma que puede dañar enemigos en un rango mayor que el melee básico
+/// y aplicar empuje (knockback) opcional al enemigo.
+/// </summary>
 [CreateAssetMenu(fileName = "WeaponAttack", menuName = "Fighter/Attacks/Weapon")]
 public class WeaponAttack : BaseAttack
 {
     [Header("Weapon Attack Settings")]
-    public LayerMask targetLayer;
-    public float knockbackForce = 3f; // Opcional: empuja un poco al enemigo
+    public LayerMask targetLayer;         // Capas de enemigos que pueden ser golpeados
+    public float knockbackForce = 3f;     // Fuerza de empuje al enemigo (opcional)
 
+    /// <summary>
+    /// Ejecuta el ataque desde el origen definido
+    /// </summary>
     public override void PerformAttack(PlayerController player, Transform origin)
     {
-        // Detecta enemigos dentro del rango del arma (más grande que melee normal)
+        // Detecta todos los enemigos en un círculo con el rango del arma
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin.position, range, targetLayer);
 
         foreach (var hit in hits)
         {
+            // Ignora al jugador que realiza el ataque
             if (hit.gameObject == player.gameObject) continue;
 
+            // Si el collider pertenece a un enemigo, aplica daño
             PlayerController enemy = hit.GetComponent<PlayerController>();
             if (enemy != null)
             {
-                // Aplica daño
                 enemy.TakeDamage(damage);
 
-                // Aplica empuje (knockback) si tiene Rigidbody2D
+                // Aplica knockback si el enemigo tiene Rigidbody2D
                 Rigidbody2D enemyRb = enemy.GetComponent<Rigidbody2D>();
                 if (enemyRb != null)
                 {
@@ -32,7 +40,7 @@ public class WeaponAttack : BaseAttack
             }
         }
 
-        // Debug para visualizar el rango en escena
+        // Línea de depuración para visualizar el rango en escena
         Debug.DrawRay(origin.position, Vector2.right * (player.facingRight ? range : -range), Color.yellow, 0.3f);
     }
 }

@@ -4,19 +4,23 @@ using UnityEngine;
 using UnityEngine.Networking;
 using System;
 
+#region Datos serializables
+// Datos de personajes desbloqueados por el jugador
 [System.Serializable]
 public class CharacterUnlockData
 {
     public int id_personaje;
-    public string unlocked;
+    public string unlocked; // Normalmente "S" o "N"
 }
 
+// Datos de logros desbloqueados por el jugador
 [System.Serializable]
 public class AchievementData
 {
     public int id_logro;
 }
 
+// Datos de puntuaciones del jugador
 [System.Serializable]
 public class ScoreData
 {
@@ -24,6 +28,7 @@ public class ScoreData
     public string fecha_obtencion;
 }
 
+// Datos básicos del usuario
 [System.Serializable]
 public class UserData
 {
@@ -32,17 +37,30 @@ public class UserData
     public string email;
 }
 
+// Datos de los logros disponibles en el juego
+[System.Serializable]
+public class LogroData
+{
+    public int id_logro;
+    public string nombre;
+    public string descripcion;
+    public string activo; // "S" para activo, puede eliminarse si no es relevante
+    public string imagen; // URL o nombre de recurso
+}
+#endregion
+
 public class PlayerDataManager : MonoBehaviour
 {
-    public static PlayerDataManager Instance;
+    public static PlayerDataManager Instance; // Singleton para acceso global
 
     [Header("User Info")]
-    public UserData currentUser;
+    public UserData currentUser; // Usuario actual logueado
 
     [Header("Datos del jugador")]
-    public List<CharacterUnlockData> unlockedCharacters = new List<CharacterUnlockData>();
-    public List<AchievementData> achievements = new List<AchievementData>();
-    public List<ScoreData> scores = new List<ScoreData>();
+    public List<CharacterUnlockData> unlockedCharacters = new List<CharacterUnlockData>(); // Personajes desbloqueados
+    public List<AchievementData> achievements = new List<AchievementData>(); // Logros desbloqueados
+    public List<ScoreData> scores = new List<ScoreData>(); // Puntuaciones del jugador
+    public List<LogroData> allLogros = new List<LogroData>(); // Todos los logros disponibles
 
     [Header("URLs de los scripts PHP")]
     private string baseURL = "http://localhost/Backend/";
@@ -51,18 +69,21 @@ public class PlayerDataManager : MonoBehaviour
     private string fetchCharactersURL => baseURL + "fetchUnlockedCharacters.php";
     private string fetchAchievementsURL => baseURL + "fetchAchievements.php";
     private string fetchScoresURL => baseURL + "fetchScore.php";
+    private string fetchAllLogrosURL => baseURL + "fetchLogros.php";
 
     private void Awake()
     {
+        // Configurar Singleton
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(gameObject); // No destruir entre escenas
         }
         else Destroy(gameObject);
     }
 
-    // Login
+    #region Login y Registro
+    // Login del usuario
     public IEnumerator Login(string username, string password, Action<bool, string> callback)
     {
         WWWForm form = new WWWForm();
@@ -86,7 +107,7 @@ public class PlayerDataManager : MonoBehaviour
 
             if (data.success)
             {
-                // Guarda los datos del usuario actual
+                // Guardar datos del usuario actual
                 currentUser = new UserData
                 {
                     id_usuario = data.id_usuario,
@@ -100,7 +121,7 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    // Register
+    // Registro de usuario
     public IEnumerator Register(string username, string email, string password, Action<bool, string> callback)
     {
         WWWForm form = new WWWForm();
@@ -125,8 +146,10 @@ public class PlayerDataManager : MonoBehaviour
             callback(data.success, data.message);
         }
     }
+    #endregion
 
-    // Cargar datos del usuario
+    #region Carga de datos del jugador
+    // Cargar todos los datos del jugador
     public IEnumerator FetchAllPlayerData()
     {
         if (currentUser == null || currentUser.id_usuario == 0)
@@ -135,13 +158,16 @@ public class PlayerDataManager : MonoBehaviour
             yield break;
         }
 
+        // Llamar a todas las funciones de carga
         yield return FetchUnlockedCharacters();
         yield return FetchAchievements();
         yield return FetchScores();
+        yield return FetchAllLogros();
 
         Debug.Log($"Datos cargados: {unlockedCharacters.Count} personajes, {achievements.Count} logros, {scores.Count} puntuaciones");
     }
 
+    // Cargar personajes desbloqueados
     private IEnumerator FetchUnlockedCharacters()
     {
         WWWForm form = new WWWForm();
@@ -161,6 +187,7 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
+    // Cargar logros desbloqueados
     private IEnumerator FetchAchievements()
     {
         WWWForm form = new WWWForm();
@@ -173,13 +200,16 @@ public class PlayerDataManager : MonoBehaviour
             if (www.result == UnityWebRequest.Result.Success)
             {
                 string json = "{\"data\":" + www.downloadHandler.text + "}";
+                Debug.Log("JSON logros recibido: " + json);
                 var wrapper = JsonUtility.FromJson<AchievementListWrapper>(json);
                 achievements = new List<AchievementData>(wrapper.data);
+                Debug.Log("Logros parseados: " + achievements.Count);
             }
             else Debug.LogError("Error al obtener logros: " + www.error);
         }
     }
 
+    // Cargar puntuaciones del jugador
     private IEnumerator FetchScores()
     {
         WWWForm form = new WWWForm();
@@ -199,7 +229,39 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    // Clases del Parseado de Json
+    // Cargar todos los logros disponibles
+    private IEnumerator FetchAllLogros()
+    {
+        using (UnityWebRequest www = UnityWebRequest.Get(fetchAllLogrosURL))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError("Error al obtener lista completa de logros: " + www.error);
+                yield break;
+            }
+
+            string json = "{\"data\":" + www.downloadHandler.text + "}";
+            Debug.Log("JSON TODOS los logros: " + json);
+
+            var wrapper = JsonUtility.FromJson<LogroListWrapper>(json);
+            allLogros = new List<LogroData>(wrapper.data);
+
+            Debug.Log("Logros totales parseados: " + allLogros.Count);
+        }
+    }
+    #endregion
+
+    #region Wrappers para JsonUtility
+    [System.Serializable]
+    private class LogroListWrapper { public LogroData[] data; }
+    [System.Serializable] private class CharacterListWrapper { public CharacterUnlockData[] data; }
+    [System.Serializable] private class AchievementListWrapper { public AchievementData[] data; }
+    [System.Serializable] private class ScoreListWrapper { public ScoreData[] data; }
+    #endregion
+
+    #region Clases de respuesta del servidor
     [System.Serializable]
     private class ServerResponse
     {
@@ -216,8 +278,5 @@ public class PlayerDataManager : MonoBehaviour
         public string username;
         public string email;
     }
-
-    [System.Serializable] private class CharacterListWrapper { public CharacterUnlockData[] data; }
-    [System.Serializable] private class AchievementListWrapper { public AchievementData[] data; }
-    [System.Serializable] private class ScoreListWrapper { public ScoreData[] data; }
+    #endregion
 }
