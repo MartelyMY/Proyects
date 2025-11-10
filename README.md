@@ -18,9 +18,9 @@ Decidí realizar este proyecto porque combina dos de mis mayores intereses: crea
 
 Mi objetivo es desarrollar un juego entretenido tanto de crear como de jugar, con potencial para evolucionar y crecer en el futuro.
 
-## Licencia
+## Como jugar
 
-> _TODO_: É requisito INDISPENSABLE licenciar explicitamente o proxecto. Crea un ficheiro `LICENSE` na raíz do repositorio, coa especificación da licencia.
+Para probar el juego debes meter en la carpeta htdocs de tu instalación Xampp la carpeta de Backend e importar la base de datos, de esta manera al iniciar el proyecto en Unity este funcionará y mostrará todos los datos necesarios de la base de datos
 
 ## Índice
 
