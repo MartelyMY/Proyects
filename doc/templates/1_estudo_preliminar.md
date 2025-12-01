@@ -7,7 +7,7 @@ El proyecto consiste en un juego de peleas en 2D en el que el jugador controla a
 La idea nació de la pasión por los videojuegos y el interés por aprender a programarlos reutilizando el proyecto de PMDM para perfeccionarlo. Se pretende crear un producto entretenido que sea divertido de hacer y jugar.
 
 ### 1.2. Funcionalidades do proxecto
-Sistema de login y perfil del jugador, Modo campaña contra la CPU, Modo versus local, Guardado automático, Sistema de puntuación y logros, Configuración de control y volumen
+Sistema de login y perfil del jugador, Modo campaña contra la CPU, Modo versus local, Guardado automático, Sistema de puntuación y logros, Configuración de control y volumen, Batalla contra un jefe secreto
 
 ### 1.3. Estudo de necesidades
 El principal problema y necesidad del juego es el conseguir una mecánica original que la diferencie del resto, manteniendo unos controles fáciles pero entrenables para que de esa manera el juego sea entretenido, a su vez el tener un estilo visual atractivo es una necesidad importante.
