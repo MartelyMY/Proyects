@@ -8,7 +8,7 @@ Alta usuario: Registrar un nuevo jugador
 Login: Acceder al sistema de juegos
 Jugar nivel: Iniciar y completar un nivel
 Guardar progreso: Guardar el avance del jugador
-Consultar ranking: Ver puntuaciones de otros jugadores
+Consultar ranking: Ver puntuaciones propias
 
 ## Tipos de usuarios
 Jugador anónimo: puede jugar sin guardar progreso.
