@@ -38,16 +38,18 @@ Servidor externo usando PHP + MySQL para guardar puntuaciones y progreso.
 
 ## Deseño de interface de usuarios
 Las pantallas principales son:
-StartScene->MenuScene
-MenuScene->CharacterSelect
+StartScene<->MenuScene
+MenuScene<->CharacterSelect
 CharacterSelect->GameScene
-GameScene->FinalScene
-CharacterSelect->ArenaScene
+GameScene<->FinalScene
+FinalScene->CharacterSelect
+FinalScene->MenuScene
+CharacterSelect<->ArenaScene
 ArenaScene->VictoryArena
 ArenaScene->GameOverScene
-MenuScene->ScoreScene
-MenuScene->AchievementsScene
-MenuScene->OptionsScene
-OptionsScene->ControlsScene
-MenuScene->LoginScene
-LoginScene->RegisterScene
+MenuScene<->ScoreScene
+MenuScene<->AchievementsScene
+MenuScene<->OptionsScene
+OptionsScene<->ControlsScene
+MenuScene<->LoginScene
+LoginScene<->RegisterScene

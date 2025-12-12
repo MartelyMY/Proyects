@@ -28,3 +28,4 @@ El proyecto destaca por tener un sistema de tipos de luchadores con diferentes m
 Aporta valor porque es completamente gratuito.
 
 ## Probas
+Se encontraron varios problemas a lo largo del proyecto, el sistema de combate comenzó a fallar al ser ya de un antiguo proyecto así que tuve que remodelarlo por completo, otros porblemas fueron con las animaciones, en las prioridades de cada estado, lo cual se soluciono vía código, se añadieron múltiples Debugs para ayudarme a localizar diversos problemas
