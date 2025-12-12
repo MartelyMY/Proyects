@@ -18,7 +18,7 @@ public class SpiritAttack : BaseAttack
     /// </summary>
     /// <param name="player">Jugador que realiza el ataque.</param>
     /// <param name="origin">Transform desde donde se realiza el ataque.</param>
-    public override void PerformAttack(PlayerController player, Transform origin)
+    public override void PerformAttack(PlayerController player, Transform origin, bool isSpecial)
     {
         if (spiritPrefab == null)
         {

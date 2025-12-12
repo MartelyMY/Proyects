@@ -25,6 +25,9 @@ public class OptionsUI : MonoBehaviour
 
         // Asignar la acción al botón de volver
         backButton.onClick.AddListener(OnBackButton);
+
+        // Asignar laacción al botón de controles
+        controlsButton.onClick.AddListener(OnControlButton);
     }
 
     // Se ejecuta cuando se cambia el valor del slider de volumen
@@ -39,5 +42,10 @@ public class OptionsUI : MonoBehaviour
     {
         Debug.Log("Volviendo al menú...");
         SceneManager.LoadScene("MenuScene"); // Carga la escena del menú principal
+    }
+
+    public void OnControlButton()
+    {
+        SceneManager.LoadScene("ControlsScene"); // Carga la escena del menú principal
     }
 }

@@ -77,7 +77,7 @@ public class SpiritController : MonoBehaviour
             PlayerController enemy = hit.GetComponent<PlayerController>();
             if (enemy != null)
             {
-                enemy.TakeDamage(spiritData.damage);
+                enemy.TakeDamage(spiritData.damage, spiritData.isSpecial);
                 break; // ataca solo a uno por ciclo
             }
         }

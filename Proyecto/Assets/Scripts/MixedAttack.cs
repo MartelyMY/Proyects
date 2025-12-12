@@ -7,10 +7,9 @@ public class MixedAttack : BaseAttack
     public GameObject projectilePrefab; // Prefab del proyectil que se disparará
     public float projectileSpeed = 8f;  // Velocidad del proyectil
     public float meleeRange = 1.5f;     // Alcance del ataque cuerpo a cuerpo
-    public LayerMask targetLayer;       // Capa de los enemigos que se pueden dañar
 
     // Método que realiza el ataque
-    public override void PerformAttack(PlayerController player, Transform origin)
+    public override void PerformAttack(PlayerController player, Transform origin, bool isSpecial)
     {
         // --- Ataque cuerpo a cuerpo ---
         // Detecta todos los enemigos dentro del rango melee
@@ -24,7 +23,7 @@ public class MixedAttack : BaseAttack
             // Intenta obtener el script PlayerController del enemigo
             PlayerController enemy = hit.GetComponent<PlayerController>();
             if (enemy != null)
-                enemy.TakeDamage(damage * 0.5f); // Aplica daño reducido (50%)
+                enemy.TakeDamage(damage * 0.5f, isSpecial); // Aplica daño reducido (50%)
         }
 
         // --- Ataque a distancia (proyectil) ---
@@ -48,6 +47,8 @@ public class MixedAttack : BaseAttack
                 proj.damage = damage * 0.75f; // Aplica 75% del daño total
                 proj.targetLayer = targetLayer; // Define las capas de enemigos afectadas
                 proj.owner = player; // Guarda el dueño del proyectil
+                proj.wasSpecial = isSpecial;
+
             }
         }
     }

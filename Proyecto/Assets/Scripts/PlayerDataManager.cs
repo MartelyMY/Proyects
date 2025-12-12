@@ -116,6 +116,7 @@ public class PlayerDataManager : MonoBehaviour
                 };
 
                 callback(true, "Login exitoso");
+                AchievementManager.Instance.Unlock(2);
             }
             else callback(false, data.message);
         }
@@ -170,8 +171,15 @@ public class PlayerDataManager : MonoBehaviour
     // Cargar personajes desbloqueados
     private IEnumerator FetchUnlockedCharacters()
     {
+
+        if (currentUser == null || currentUser.id_usuario == 0)
+        {
+            Debug.LogError("Usuario no logueado. No se puede cargar personajes.");
+            yield break;
+        }
+
         WWWForm form = new WWWForm();
-        form.AddField("user_id", currentUser.id_usuario);
+        form.AddField("user_id", PlayerDataManager.Instance.currentUser.id_usuario);
 
         using (UnityWebRequest www = UnityWebRequest.Post(fetchCharactersURL, form))
         {
@@ -179,9 +187,17 @@ public class PlayerDataManager : MonoBehaviour
 
             if (www.result == UnityWebRequest.Result.Success)
             {
-                string json = "{\"data\":" + www.downloadHandler.text + "}";
-                var wrapper = JsonUtility.FromJson<CharacterListWrapper>(json);
-                unlockedCharacters = new List<CharacterUnlockData>(wrapper.data);
+                var response = JsonUtility.FromJson<CharacterFetchResponse>(www.downloadHandler.text);
+
+                if (response.success && response.characters != null)
+                {
+                    unlockedCharacters = new List<CharacterUnlockData>(response.characters);
+                }
+                else
+                {
+                    Debug.LogError("JSON inválido: " + www.downloadHandler.text);
+                }
+
             }
             else Debug.LogError("Error al obtener personajes: " + www.error);
         }
@@ -278,5 +294,14 @@ public class PlayerDataManager : MonoBehaviour
         public string username;
         public string email;
     }
+    
+    [Serializable]
+    private class CharacterFetchResponse
+    {
+        public bool success;
+        public string message;
+        public CharacterUnlockData[] characters;
+    }
+
     #endregion
 }

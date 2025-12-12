@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 314933335c7365a4884198281ec6b9d3, type: 3}
+  m_Name: CibermanData
+  m_EditorClassIdentifier: 
+  characterName: Ciberman
+  speed: 5
+  jumpForce: 5
+  maxHealth: 100
+  crouchHeight: 0.5
+  punchSound: {fileID: 8300000, guid: 743b6ead25b19e540aa192bf67643bc0, type: 3}
+  animatorController: {fileID: 9100000, guid: 080a0e6c58b7d004389583b814041108, type: 2}
+  portrait: {fileID: 0}
+  basicAttack: {fileID: 11400000, guid: 8eba7272697f5c54fbc102a8d1d31f49, type: 2}
+  specialAttack: {fileID: 11400000, guid: 092754a699e0b264592c47cc51ea930a, type: 2}

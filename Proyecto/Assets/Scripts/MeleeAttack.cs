@@ -1,32 +1,50 @@
 using UnityEngine;
 
-// Permite crear instancias de ataques cuerpo a cuerpo desde el menú de Assets
 [CreateAssetMenu(fileName = "MeleeAttack", menuName = "Fighter/Attacks/Melee")]
 public class MeleeAttack : BaseAttack
 {
-    [Header("Melee Settings")]
-    public LayerMask targetLayer; // Define qué capas pueden ser golpeadas por este ataque
+    // Máscara de capa opcional que se puede asignar desde el Inspector
+    public LayerMask inspectorTargetLayer;
 
-    // Implementación del ataque específico
-    public override void PerformAttack(PlayerController player, Transform origin)
+    /// <summary>
+    /// Ejecuta el ataque cuerpo a cuerpo.
+    /// Detecta enemigos dentro del rango y aplica daño.
+    /// </summary>
+    /// <param name="player">Referencia al PlayerController que realiza el ataque.</param>
+    /// <param name="origin">Transform desde donde se origina el ataque.</param>
+    /// <param name="isSpecial">Indica si es un ataque especial.</param>
+    public override void PerformAttack(PlayerController player, Transform origin, bool isSpecial)
     {
-        // Detecta todos los colliders dentro del rango alrededor del punto de origen que estén en la capa targetLayer
-        Collider2D[] hits = Physics2D.OverlapCircleAll(origin.position, range, targetLayer);
+        if (player == null || origin == null)
+        {
+            Debug.LogWarning("MeleeAttack: player u origin nulos");
+            return;
+        }
 
-        // Recorre todos los objetos detectados
+        // Selección automática de capa según el jugador
+        LayerMask mask = LayerMask.GetMask(player.isPlayer1 ? "Player2" : "Player1");
+
+        Debug.Log($"MeleeAttack ejecutado. Capa = {mask.value}, Rango = {range}");
+
+        // Detectar todos los colliders dentro del rango
+        Collider2D[] hits = Physics2D.OverlapCircleAll(origin.position, range, mask);
+        Debug.Log("Detectados " + hits.Length + " objetivos.");
+
         foreach (var hit in hits)
         {
-            // Ignora al jugador que ejecuta el ataque
-            if (hit.gameObject != player.gameObject)
-            {
-                // Intenta obtener el componente PlayerController del enemigo
-                PlayerController enemy = hit.GetComponent<PlayerController>();
-                if (enemy != null)
-                {
-                    // Aplica daño al enemigo
-                    enemy.TakeDamage(damage);
-                }
-            }
+            PlayerController enemy = hit.GetComponent<PlayerController>();
+            if (enemy == null) continue;
+
+            // Evitar golpear aliados
+            if (enemy.isPlayer1 == player.isPlayer1) continue;
+
+            Debug.Log("Impacto en " + enemy.name);
+
+            // Aplicar daño al enemigo
+            enemy.TakeDamage(damage, isSpecial);
+
+            // Registrar hit en el ComboManager
+            ComboManager.Instance?.RegisterHit();
         }
     }
 }

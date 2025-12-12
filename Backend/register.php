@@ -13,8 +13,8 @@ if (!$username || !$email || !$password) {
 
 $sha1Pass = sha1($password);
 
-$checkUser = $conn->prepare("SELECT * FROM usuarios WHERE nombre = ?");
-$checkUser->bind_param("s", $username);
+$checkUser = $conn->prepare("SELECT * FROM usuarios WHERE email = ?");
+$checkUser->bind_param("s", $email);
 $checkUser->execute();
 $result = $checkUser->get_result();
 

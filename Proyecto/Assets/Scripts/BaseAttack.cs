@@ -4,32 +4,52 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Clase base abstracta para todos los ataques del juego.
-/// Los ataques deben heredarse de esta clase y definir su comportamiento
+/// Los ataques deben heredar de esta clase y definir su comportamiento
 /// implementando el método PerformAttack.
 /// </summary>
 public abstract class BaseAttack : ScriptableObject
 {
-    // Cantidad de daño que inflige el ataque.
+    /// <summary>
+    /// Cantidad de daño que inflige el ataque.
+    /// </summary>
     public float damage = 10f;
 
-    // Alcance máximo del ataque.
+    /// <summary>
+    /// Alcance máximo del ataque.
+    /// </summary>
     public float range = 1f;
 
-    // Tiempo de reutilización entre usos del ataque.
+    /// <summary>
+    /// Tiempo de reutilización entre usos del ataque.
+    /// </summary>
     public float cooldown = 0.5f;
 
-    // Indica si el ataque es a distancia.
+    /// <summary>
+    /// Indica si el ataque es a distancia.
+    /// </summary>
     public bool isRanged = false;
 
-    // Indica si el ataque pertenece al "Spirit Mode"
-    // o alguna habilidad especial relacionada.
+    /// <summary>
+    /// Indica si el ataque pertenece al "Spirit Mode" o alguna habilidad especial relacionada.
+    /// </summary>
     public bool isSpirit = false;
 
     /// <summary>
+    /// Indica si el ataque es especial (por ejemplo, ataque cargado o ultimate).
+    /// </summary>
+    public bool isSpecial = false;
+
+    /// <summary>
+    /// Layer del objetivo del ataque. Utilizado para comprobar colisiones.
+    /// </summary>
+    [HideInInspector] public int targetLayer;
+
+    /// <summary>
     /// Ejecuta el ataque.
-    /// Las clases derivadas deben implementar la lógica específica aquí.
+    /// Las clases derivadas deben implementar la lógica específica de cada ataque.
     /// </summary>
     /// <param name="player">Referencia al jugador que realiza el ataque.</param>
     /// <param name="origin">Transform desde donde se origina el ataque (posible punto de impacto o spawn).</param>
-    public abstract void PerformAttack(PlayerController player, Transform origin);
+    /// <param name="isSpecial">Indica si se trata de un ataque especial.</param>
+    public abstract void PerformAttack(PlayerController player, Transform origin, bool isSpecial);
 }

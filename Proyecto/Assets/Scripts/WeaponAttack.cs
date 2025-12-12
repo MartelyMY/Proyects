@@ -14,7 +14,7 @@ public class WeaponAttack : BaseAttack
     /// <summary>
     /// Ejecuta el ataque desde el origen definido
     /// </summary>
-    public override void PerformAttack(PlayerController player, Transform origin)
+    public override void PerformAttack(PlayerController player, Transform origin, bool isSpecial)
     {
         // Detecta todos los enemigos en un círculo con el rango del arma
         Collider2D[] hits = Physics2D.OverlapCircleAll(origin.position, range, targetLayer);
@@ -28,7 +28,7 @@ public class WeaponAttack : BaseAttack
             PlayerController enemy = hit.GetComponent<PlayerController>();
             if (enemy != null)
             {
-                enemy.TakeDamage(damage);
+                enemy.TakeDamage(damage, isSpecial);
 
                 // Aplica knockback si el enemigo tiene Rigidbody2D
                 Rigidbody2D enemyRb = enemy.GetComponent<Rigidbody2D>();

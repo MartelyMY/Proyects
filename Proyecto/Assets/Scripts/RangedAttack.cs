@@ -6,10 +6,9 @@ public class RangedAttack : BaseAttack
     [Header("Configuración del ataque a distancia")]
     public GameObject projectilePrefab; // Prefab del proyectil que se instanciará
     public float projectileSpeed = 10f; // Velocidad a la que se moverá el proyectil
-    public LayerMask targetLayer; // Capas que el proyectil puede dañar
 
     // Implementación del ataque
-    public override void PerformAttack(PlayerController player, Transform origin)
+    public override void PerformAttack(PlayerController player, Transform origin, bool isSpecial)
     {
         // Verifica que exista un prefab asignado
         if (projectilePrefab == null)
@@ -34,8 +33,9 @@ public class RangedAttack : BaseAttack
         if (projScript != null)
         {
             projScript.damage = damage;          // Daño que infligirá
-            projScript.targetLayer = targetLayer; // Capas que puede dañar
+            projScript.targetLayer = targetLayer;
             projScript.owner = player;           // Asigna el dueño para evitar que se dañe a sí mismo
+            projScript.wasSpecial = isSpecial;
         }
     }
 }

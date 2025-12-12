@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 23-10-2025 a las 15:50:47
+-- Tiempo de generación: 12-12-2025 a las 13:00:30
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -35,6 +35,24 @@ CREATE TABLE `clasificacion` (
   `record` enum('S','N') NOT NULL DEFAULT 'N'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `clasificacion`
+--
+
+INSERT INTO `clasificacion` (`id`, `id_usuario`, `resultado`, `fecha_obtencion`, `record`) VALUES
+(1, 1, 123123, '2025-11-02', 'S'),
+(19, 1, 380, '2025-12-09', 'N'),
+(20, 1, 380, '2025-12-09', 'N'),
+(21, 1, 380, '2025-12-10', 'N'),
+(22, 1, 210, '2025-12-10', 'N'),
+(23, 1, 380, '2025-12-10', 'N'),
+(24, 1, 58, '2025-12-11', 'N'),
+(25, 1, 92, '2025-12-11', 'N'),
+(26, 1, 312, '2025-12-11', 'N'),
+(27, 1, 728, '2025-12-11', 'N'),
+(28, 1, 232, '2025-12-11', 'N'),
+(29, 1, 0, '2025-12-11', 'N');
+
 -- --------------------------------------------------------
 
 --
@@ -42,7 +60,7 @@ CREATE TABLE `clasificacion` (
 --
 
 CREATE TABLE `logros` (
-  `id` int(11) NOT NULL,
+  `id_logro` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `descripcion` varchar(100) DEFAULT NULL,
   `activo` enum('S','N') NOT NULL DEFAULT 'N'
@@ -52,7 +70,7 @@ CREATE TABLE `logros` (
 -- Volcado de datos para la tabla `logros`
 --
 
-INSERT INTO `logros` (`id`, `nombre`, `descripcion`, `activo`) VALUES
+INSERT INTO `logros` (`id_logro`, `nombre`, `descripcion`, `activo`) VALUES
 (1, 'Welcome Underdog!', 'Inicia un combate por primera vez', 'S'),
 (2, 'V.I.P.', 'Inicia sesión por primera vez', 'S'),
 (3, 'The new UT king', 'Gana el torneo por primera vez', 'S'),
@@ -92,7 +110,7 @@ CREATE TABLE `personajes` (
 --
 
 INSERT INTO `personajes` (`id`, `nombre`, `descripcion`, `tipo`) VALUES
-(1, '[ciberman]', NULL, 'RANGED'),
+(1, 'Ciberman', NULL, 'RANGED'),
 (2, 'Bastionily', NULL, 'MIXED'),
 (3, 'Rena', NULL, 'RANGED'),
 (4, '[La princesa]', NULL, 'MIXED'),
@@ -122,16 +140,9 @@ CREATE TABLE `personajes_unlocked` (
 --
 
 INSERT INTO `personajes_unlocked` (`id`, `id_usuario`, `id_personaje`, `unlocked`) VALUES
-(1, 0, 1, 'S'),
-(2, 0, 2, 'S'),
-(3, 0, 3, 'S'),
-(4, 0, 4, 'S'),
-(5, 0, 5, 'S'),
-(6, 0, 6, 'S'),
-(7, 0, 7, 'S'),
-(8, 0, 8, 'S'),
-(9, 0, 9, 'S'),
-(10, 0, 10, 'S');
+(1, 1, 1, 'S'),
+(2, 1, 2, 'S'),
+(39, 1, 11, 'S');
 
 -- --------------------------------------------------------
 
@@ -143,7 +154,7 @@ CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `email` varchar(100) DEFAULT NULL,
-  `contraseña` varchar(30) DEFAULT NULL
+  `contraseña` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -151,7 +162,8 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id`, `nombre`, `email`, `contraseña`) VALUES
-(0, 'Anonimo', NULL, NULL);
+(1, 'Martely', NULL, 'bba2d1bec283dd3b90add09797a9235b08069064'),
+(2, 'Pepe', 'holamigo@gmail.com', '7e240de74fb1ed08fa08d38063f6a6a91462a815');
 
 -- --------------------------------------------------------
 
@@ -180,7 +192,7 @@ ALTER TABLE `clasificacion`
 -- Indices de la tabla `logros`
 --
 ALTER TABLE `logros`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id_logro`);
 
 --
 -- Indices de la tabla `personajes`
@@ -200,7 +212,9 @@ ALTER TABLE `personajes_unlocked`
 -- Indices de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `id_2` (`id`),
+  ADD UNIQUE KEY `id` (`id`,`email`);
 
 --
 -- Indices de la tabla `usuarios_logros`
@@ -218,13 +232,13 @@ ALTER TABLE `usuarios_logros`
 -- AUTO_INCREMENT de la tabla `clasificacion`
 --
 ALTER TABLE `clasificacion`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT de la tabla `logros`
 --
 ALTER TABLE `logros`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_logro` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de la tabla `personajes`
@@ -236,19 +250,19 @@ ALTER TABLE `personajes`
 -- AUTO_INCREMENT de la tabla `personajes_unlocked`
 --
 ALTER TABLE `personajes_unlocked`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios_logros`
 --
 ALTER TABLE `usuarios_logros`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- Restricciones para tablas volcadas
@@ -271,7 +285,7 @@ ALTER TABLE `personajes_unlocked`
 -- Filtros para la tabla `usuarios_logros`
 --
 ALTER TABLE `usuarios_logros`
-  ADD CONSTRAINT `logros_ibfk_usuarios` FOREIGN KEY (`id_logro`) REFERENCES `logros` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `logros_ibfk_usuarios` FOREIGN KEY (`id_logro`) REFERENCES `logros` (`id_logro`) ON UPDATE CASCADE,
   ADD CONSTRAINT `usuarios_ibfk_logros` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`) ON UPDATE CASCADE;
 COMMIT;
 

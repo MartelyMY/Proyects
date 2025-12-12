@@ -1,3 +1,5 @@
+using UnityEngine;
+using UnityEngine.UI;
 using System.Collections.Generic;
 
 /// <summary>
@@ -37,4 +39,19 @@ public static class CurrentPlayer
     /// Puntuación más alta del jugador.
     /// </summary>
     public static int highestScore = 0;
+
+    /// <summary>
+    /// Devuelve un ID aleatorio de los personajes desbloqueados.
+    /// Si no hay ninguno, retorna un ID por defecto.
+    /// </summary>
+    public static int GetRandomUnlockedCharacter(int fallbackID = 1)
+    {
+        if (unlockedCharacters == null || unlockedCharacters.Count == 0)
+        {
+            return fallbackID;
+        }
+
+        int randomIndex = Random.Range(0, unlockedCharacters.Count);
+        return unlockedCharacters[randomIndex];
+    }
 }

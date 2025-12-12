@@ -16,10 +16,10 @@ TagManager:
   - Field
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Player1
+  - Player2
+  - ProjectileP1
+  - ProjectileP2
   - 
   - 
   - 
@@ -45,4 +45,16 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 2787658329
+    locked: 0
+  - name: Floor
+    uniqueID: 2421248601
+    locked: 0
+  - name: Characters
+    uniqueID: 3754126523
+    locked: 0
+  - name: UI
+    uniqueID: 3101848273
     locked: 0

@@ -1,26 +1,36 @@
 <?php
-    header('Content-Type: application/json');
-    include "databaseConnect.php";
+header('Content-Type: application/json');
+include "databaseConnect.php";
 
-    $userId = $_POST['user_id'];
+if (!isset($_POST['user_id'])) {
+    echo json_encode(["success" => false, "message" => "user_id no recibido"]);
+    exit;
+}
 
-    if(!isset($userId)){
-        echo json_encode(["success" => false, "message" => "Datos incompletos"]);
-        exit;
-    }
+$userId = intval($_POST['user_id']);
+if ($userId <= 0) {
+    echo json_encode(["success" => false, "message" => "user_id inválido"]);
+    exit;
+}
 
-    $query = $conn->prepare("SELECT * FROM personajes_unlocked WHERE id_usuario=?");
-    $query->bind_param("i", $userId);
-    $query->execute();
-    $result = $query->get_result();
+// JOIN para traer nombre y tipo
+$query = $conn->prepare("
+    SELECT pu.id_personaje, p.nombre, p.tipo, pu.unlocked
+    FROM personajes_unlocked pu
+    INNER JOIN personajes p ON pu.id_personaje = p.id
+    WHERE pu.id_usuario = ?
+");
+$query->bind_param("i", $userId);
+$query->execute();
+$result = $query->get_result();
 
-    $characters = [];
-    while ($row = $result->fetch_assoc()) {
-        $characters[] = $row;
-    }
+$characters = [];
+while ($row = $result->fetch_assoc()) {
+    $characters[] = $row;
+}
 
-    echo json_encode($characters);
+echo json_encode(["success" => true, "characters" => $characters]);
 
-    $query->close();
-    $conn->close();
+$query->close();
+$conn->close();
 ?>

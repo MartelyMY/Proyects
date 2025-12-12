@@ -8,7 +8,7 @@ using System;
 /// </summary>
 public class ScoreManager : MonoBehaviour
 {
-    [SerializeField] private string saveScoreURL = "http://tu-servidor.com/saveScore.php"; // URL del PHP que guarda la puntuación
+    [SerializeField] private string saveScoreURL = "http://localhost/Backend/saveScore.php"; // URL del PHP que guarda la puntuación
 
     /// <summary>
     /// Envía la puntuación del jugador al servidor.
@@ -19,12 +19,21 @@ public class ScoreManager : MonoBehaviour
     ///     - si la puntuación es récord</param>
     public IEnumerator SaveScore(int score, Action<bool, bool> callback)
     {
+        if (PlayerDataManager.Instance.currentUser == null ||
+            PlayerDataManager.Instance.currentUser.id_usuario == 0)
+        {
+            Debug.Log("Invitado → no se guarda score");
+            callback?.Invoke(false, false);
+            yield break;
+        }
+
         // Formato de fecha actual
         string date = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
         // Crea formulario con los datos a enviar
         WWWForm form = new WWWForm();
-        form.AddField("user_id", CurrentPlayer.id);
+        form.AddField("user_id", PlayerDataManager.Instance.currentUser.id_usuario);
+
         form.AddField("score", score);
         form.AddField("date", date);
 
@@ -40,10 +49,17 @@ public class ScoreManager : MonoBehaviour
             }
             else
             {
-                // Parsear respuesta JSON
-                var response = JsonUtility.FromJson<ScoreResponse>(www.downloadHandler.text);
-                bool isRecord = response.record == "S"; // Comprobar si es récord
-                callback(true, isRecord);
+                try
+                {
+                    var response = JsonUtility.FromJson<ScoreResponse>(www.downloadHandler.text);
+                    bool isRecord = response != null && response.record == "S";
+                    callback(true, isRecord);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogWarning("ScoreManager: respuesta JSON inválida: " + www.downloadHandler.text + " / " + ex.Message);
+                    callback(false, false);
+                }
             }
         }
     }

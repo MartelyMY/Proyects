@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScene.unity
     guid: ec6c8177c7fb9c44bbb6a4bec217918c
   - enabled: 1
+    path: Assets/Scenes/BossScene.unity
+    guid: 04731adbce6bc814eb279e8fe900db66
+  - enabled: 1
     path: Assets/Scenes/MenuScene.unity
     guid: 1010202581e870248baf0ee52cdb947e
   - enabled: 1
@@ -17,6 +20,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/RegisterScene.unity
     guid: f29604acf6766a54a9f3f0876ead2b9e
+  - enabled: 1
+    path: Assets/Scenes/CharacterSelectScene.unity
+    guid: 4bb167d45c83c9348b970db45fbea943
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/FinalScene.unity
+    guid: 18eab5dc488d2464dbe314669a2e6c41
+  - enabled: 1
+    path: Assets/Scenes/ArenaScene.unity
+    guid: 2c702a4706a28d04986aff9a1ec9a0c8
+  - enabled: 1
+    path: Assets/Scenes/VictoryArena.unity
+    guid: 29bb22e96b6e2a04a92122b87759fe31
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: d011ca16200aff04daeb3cee02048c03
   - enabled: 1
     path: Assets/Scenes/ScoreScene.unity
     guid: f16c8e9f53d459847bead2efdd337fb5
@@ -29,10 +50,4 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ControlsScene.unity
     guid: 40c35332f3d11324ea08ec5f21c1b989
-  - enabled: 1
-    path: Assets/Scenes/GameScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
-    path: Assets/Scenes/FinalScene.unity
-    guid: 18eab5dc488d2464dbe314669a2e6c41
   m_configObjects: {}
